@@ -23,6 +23,13 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['react', 'react-dom'],
+      output: {
+        chunkFileNames: '[name].js',
+        manualChunks(id) {
+          // Avoid `index2.js` chunk naming
+          if (id.endsWith('/Light.tsx')) return 'Light'
+        },
+      },
     },
   },
 })
