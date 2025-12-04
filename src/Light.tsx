@@ -1,6 +1,6 @@
-import React, { useState, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 
-const LazyHeavy = React.lazy(() => import('./Heavy'))
+const LazyHeavy = lazy(() => import('./Heavy'))
 
 export function Light() {
   const [showBar, setShowBar] = useState<boolean>(false)
