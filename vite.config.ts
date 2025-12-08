@@ -16,20 +16,15 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'poc-vite-package',
+      entry: [
+        resolve(__dirname, 'src/index.ts'),
+        resolve(__dirname, 'src/lib/editing.ts'),
+      ],
       formats: ['es'],
-      fileName: () => 'index.js',
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
-      output: {
-        chunkFileNames: '[name].js',
-        manualChunks(id) {
-          // Avoid `index2.js` chunk naming
-          if (id.endsWith('/Light.tsx')) return 'Light'
-        },
-      },
     },
   },
 })

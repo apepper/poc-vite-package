@@ -1,1 +1,2 @@
-export { Light } from './Light'
+export { Light } from './lib/Light'
+export { initPisaSalesQuestionnaireWidgets } from './lib/initPisaSalesQuestionnaireWidgets'

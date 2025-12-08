@@ -1,4 +1,4 @@
-import heavyCatImage from './assets/heavy-cat.jpg'
+// import heavyCatImage from './assets/heavy-cat.jpg'
 
 export default function Heavy() {
   return (
@@ -12,7 +12,7 @@ export default function Heavy() {
       <h2>Component Heavy (Lazy Loaded!)</h2>
       <p>This component was loaded dynamically at runtime.</p>
       <img
-        src={heavyCatImage}
+        // src={heavyCatImage}
         alt="A very heavy cat"
         style={{ maxWidth: '100%', height: 'auto', borderRadius: '10px' }}
       />
