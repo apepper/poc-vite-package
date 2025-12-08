@@ -1,4 +1,5 @@
 // import heavyCatImage from './assets/heavy-cat.jpg'
+import './heavy.css'
 
 export default function Heavy() {
   return (

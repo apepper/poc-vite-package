@@ -15,16 +15,23 @@ export default defineConfig({
     }),
   ],
   build: {
+    cssCodeSplit: true,
     lib: {
       entry: [
         resolve(__dirname, 'src/index.ts'),
-        resolve(__dirname, 'src/lib/editing.ts'),
+        resolve(__dirname, 'src/editing.ts'),
       ],
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
+      output: {
+        assetFileNames: (assetInfo) =>
+          assetInfo.originalFileNames.some((f) => f.includes('editing'))
+            ? 'editing[extname]'
+            : 'index[extname]',
+      },
     },
   },
 })
